@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفواتير - نظام إدارة المبيعات</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-chart-line"></i>
+          <span>نظام المبيعات</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">القائمة الرئيسية</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>لوحة التحكم</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="categories.html" class="nav-link">
+                <i class="fas fa-tags"></i>
+                <span>التصنيفات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="customers.html" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">المبيعات</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="invoices.html" class="nav-link active">
+                <i class="fas fa-file-invoice"></i>
+                <span>الفواتير</span>
+                <span class="nav-badge">12</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="create-invoice.html" class="nav-link">
+                <i class="fas fa-plus-circle"></i>
+                <span>فاتورة جديدة</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="payments.html" class="nav-link">
+                <i class="fas fa-credit-card"></i>
+                <span>المدفوعات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">التقارير</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="stock.html" class="nav-link">
+                <i class="fas fa-warehouse"></i>
+                <span>المخزون</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="reports.html" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">الفواتير</h1>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="بحث...">
+            </div>
+
+            <button class="header-icon-btn" id="theme-toggle">
+              <i class="fas fa-moon"></i>
+            </button>
+
+            <button class="header-icon-btn">
+              <i class="fas fa-bell"></i>
+              <span class="badge">5</span>
+            </button>
+
+            <div class="user-menu">
+              <div class="user-avatar">أح</div>
+              <div class="user-info">
+                <div class="user-name">أحمد محمد</div>
+                <div class="user-role">مدير النظام</div>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-header-top">
+            <div>
+              <h2>إدارة الفواتير</h2>
+              <div class="breadcrumb">
+                <a href="dashboard.html">الرئيسية</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>الفواتير</span>
+              </div>
+            </div>
+            <a href="create-invoice.html" class="btn btn-primary">
+              <i class="fas fa-plus"></i>
+              إنشاء فاتورة جديدة
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-4 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              <i class="fas fa-file-invoice"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">1,248</div>
+              <div class="stat-label">إجمالي الفواتير</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">1,156</div>
+              <div class="stat-label">فواتير مدفوعة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">80</div>
+              <div class="stat-label">فواتير معلقة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">12</div>
+              <div class="stat-label">فواتير متأخرة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="grid grid-cols-4 gap-3">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">الحالة</label>
+                <select class="form-control">
+                  <option value="">جميع الحالات</option>
+                  <option value="paid">مدفوعة</option>
+                  <option value="pending">معلقة</option>
+                  <option value="overdue">متأخرة</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">من تاريخ</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">إلى تاريخ</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">البحث</label>
+                <input type="text" class="form-control" placeholder="ابحث عن فاتورة..." id="invoiceSearch"
+                  onkeyup="salesApp.searchTable('invoiceSearch', 'invoicesTable')">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoices Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3 class="card-title">جميع الفواتير (1,248 فاتورة)</h3>
+          </div>
+          <div class="table-responsive">
+            <table id="invoicesTable">
+              <thead>
+                <tr>
+                  <th>رقم الفاتورة</th>
+                  <th>العميل</th>
+                  <th>التاريخ</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#INV-1248</strong></td>
+                  <td>محمد أحمد</td>
+                  <td>2024-01-20</td>
+                  <td><strong>5,500 ج.م</strong></td>
+                  <td><span class="badge badge-success">مدفوعة</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-sm btn-outline" onclick="salesApp.openModal('viewInvoiceModal')">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline">
+                        <i class="fas fa-print"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#INV-1247</strong></td>
+                  <td>فاطمة علي</td>
+                  <td>2024-01-19</td>
+                  <td><strong>3,200 ج.م</strong></td>
+                  <td><span class="badge badge-warning">معلقة</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-sm btn-outline" onclick="salesApp.openModal('viewInvoiceModal')">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline">
+                        <i class="fas fa-print"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#INV-1246</strong></td>
+                  <td>أحمد حسن</td>
+                  <td>2024-01-15</td>
+                  <td><strong>8,750 ج.م</strong></td>
+                  <td><span class="badge badge-danger">متأخرة</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-sm btn-outline" onclick="salesApp.openModal('viewInvoiceModal')">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline">
+                        <i class="fas fa-print"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- View Invoice Modal -->
+  <div class="modal" id="viewInvoiceModal">
+    <div class="modal-content" style="max-width: 900px;">
+      <div class="modal-header">
+        <h3 class="modal-title">تفاصيل الفاتورة #INV-1248</h3>
+        <button class="modal-close" onclick="salesApp.closeModal('viewInvoiceModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <h4 style="margin-bottom: 0.5rem;">معلومات العميل</h4>
+            <p><strong>الاسم:</strong> محمد أحمد</p>
+            <p><strong>البريد:</strong> mohamed@example.com</p>
+            <p><strong>الهاتف:</strong> 01012345678</p>
+          </div>
+          <div>
+            <h4 style="margin-bottom: 0.5rem;">معلومات الفاتورة</h4>
+            <p><strong>التاريخ:</strong> 2024-01-20</p>
+            <p><strong>الحالة:</strong> <span class="badge badge-success">مدفوعة</span></p>
+            <p><strong>طريقة الدفع:</strong> نقدي</p>
+          </div>
+        </div>
+        <h4 style="margin-bottom: 1rem;">المنتجات</h4>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>لابتوب ديل XPS 15</td>
+                <td>25,000 ج.م</td>
+                <td>1</td>
+                <td><strong>25,000 ج.م</strong></td>
+              </tr>
+              <tr>
+                <td>سماعات سوني</td>
+                <td>8,500 ج.م</td>
+                <td>2</td>
+                <td><strong>17,000 ج.م</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--border-color);">
+          <div class="flex-between mb-2">
+            <span>المجموع الفرعي:</span>
+            <strong>42,000 ج.م</strong>
+          </div>
+          <div class="flex-between mb-2">
+            <span>الضريبة (14%):</span>
+            <strong>5,880 ج.م</strong>
+          </div>
+          <div class="flex-between" style="font-size: 1.25rem; color: var(--primary-color);">
+            <strong>الإجمالي:</strong>
+            <strong>47,880 ج.م</strong>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary">
+          <i class="fas fa-print"></i>
+          طباعة
+        </button>
+        <button class="btn btn-outline" onclick="salesApp.closeModal('viewInvoiceModal')">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

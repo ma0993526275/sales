@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات - نظام إدارة المبيعات</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-chart-line"></i>
+          <span>نظام المبيعات</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">القائمة الرئيسية</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>لوحة التحكم</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="categories.html" class="nav-link">
+                <i class="fas fa-tags"></i>
+                <span>التصنيفات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="customers.html" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">المبيعات</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="invoices.html" class="nav-link">
+                <i class="fas fa-file-invoice"></i>
+                <span>الفواتير</span>
+                <span class="nav-badge">12</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="create-invoice.html" class="nav-link">
+                <i class="fas fa-plus-circle"></i>
+                <span>فاتورة جديدة</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="payments.html" class="nav-link">
+                <i class="fas fa-credit-card"></i>
+                <span>المدفوعات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">التقارير</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="stock.html" class="nav-link">
+                <i class="fas fa-warehouse"></i>
+                <span>المخزون</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="reports.html" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="settings.html" class="nav-link active">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">الإعدادات</h1>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="بحث...">
+            </div>
+
+            <button class="header-icon-btn" id="theme-toggle">
+              <i class="fas fa-moon"></i>
+            </button>
+
+            <button class="header-icon-btn">
+              <i class="fas fa-bell"></i>
+              <span class="badge">5</span>
+            </button>
+
+            <div class="user-menu">
+              <div class="user-avatar">أح</div>
+              <div class="user-info">
+                <div class="user-name">أحمد محمد</div>
+                <div class="user-role">مدير النظام</div>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-header-top">
+            <div>
+              <h2>إعدادات النظام</h2>
+              <div class="breadcrumb">
+                <a href="dashboard.html">الرئيسية</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>الإعدادات</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <!-- Company Information -->
+          <div style="grid-column: span 2;">
+            <div class="card mb-4">
+              <div class="card-header">
+                <h3 class="card-title">معلومات الشركة</h3>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="form-group">
+                      <label class="form-label">اسم الشركة</label>
+                      <input type="text" class="form-control" value="شركة المبيعات المتقدمة">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">البريد الإلكتروني</label>
+                      <input type="email" class="form-control" value="info@sales.com">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">رقم الهاتف</label>
+                      <input type="tel" class="form-control" value="01012345678">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">الرقم الضريبي</label>
+                      <input type="text" class="form-control" value="123456789">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">العنوان</label>
+                    <textarea class="form-control" rows="2">القاهرة، مصر - شارع التحرير</textarea>
+                  </div>
+                  <button type="button" class="btn btn-primary"
+                    onclick="salesApp.showNotification('تم حفظ الإعدادات بنجاح', 'success')">
+                    <i class="fas fa-save"></i>
+                    حفظ التغييرات
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- System Settings -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h3 class="card-title">إعدادات النظام</h3>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="form-group">
+                      <label class="form-label">العملة</label>
+                      <select class="form-control">
+                        <option value="egp" selected>جنيه مصري (ج.م)</option>
+                        <option value="usd">دولار أمريكي ($)</option>
+                        <option value="eur">يورو (€)</option>
+                        <option value="sar">ريال سعودي (ر.س)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">نسبة الضريبة (%)</label>
+                      <input type="number" class="form-control" value="14" step="0.1">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">اللغة</label>
+                      <select class="form-control">
+                        <option value="ar" selected>العربية</option>
+                        <option value="en">English</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">المنطقة الزمنية</label>
+                      <select class="form-control">
+                        <option value="cairo" selected>القاهرة (GMT+2)</option>
+                        <option value="riyadh">الرياض (GMT+3)</option>
+                        <option value="dubai">دبي (GMT+4)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary"
+                    onclick="salesApp.showNotification('تم حفظ الإعدادات بنجاح', 'success')">
+                    <i class="fas fa-save"></i>
+                    حفظ التغييرات
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">إعدادات الإشعارات</h3>
+              </div>
+              <div class="card-body">
+                <div style="display: grid; gap: 1rem;">
+                  <label class="flex" style="align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 18px; height: 18px;">
+                    <span>إشعارات الطلبات الجديدة</span>
+                  </label>
+                  <label class="flex" style="align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 18px; height: 18px;">
+                    <span>إشعارات المخزون المنخفض</span>
+                  </label>
+                  <label class="flex" style="align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <input type="checkbox" style="width: 18px; height: 18px;">
+                    <span>إشعارات المدفوعات</span>
+                  </label>
+                  <label class="flex" style="align-items: center; gap: 0.75rem; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 18px; height: 18px;">
+                    <span>إشعارات العملاء الجدد</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Settings -->
+          <div>
+            <div class="card mb-4">
+              <div class="card-header">
+                <h3 class="card-title">المظهر</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">وضع المظهر</label>
+                  <button class="btn btn-outline" style="width: 100%;" onclick="salesApp.themeToggle()">
+                    <i class="fas fa-moon"></i>
+                    تبديل الوضع الليلي
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4">
+              <div class="card-header">
+                <h3 class="card-title">النسخ الاحتياطي</h3>
+              </div>
+              <div class="card-body">
+                <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                  آخر نسخة احتياطية: 2024-01-20
+                </p>
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;">
+                  <i class="fas fa-download"></i>
+                  إنشاء نسخة احتياطية
+                </button>
+                <button class="btn btn-outline" style="width: 100%;">
+                  <i class="fas fa-upload"></i>
+                  استعادة نسخة
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">معلومات النظام</h3>
+              </div>
+              <div class="card-body">
+                <div style="display: grid; gap: 0.75rem; font-size: 0.875rem;">
+                  <div class="flex-between">
+                    <span style="color: var(--text-secondary);">الإصدار:</span>
+                    <strong>1.0.0</strong>
+                  </div>
+                  <div class="flex-between">
+                    <span style="color: var(--text-secondary);">آخر تحديث:</span>
+                    <strong>2024-01-20</strong>
+                  </div>
+                  <div class="flex-between">
+                    <span style="color: var(--text-secondary);">الترخيص:</span>
+                    <strong>مفعّل</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

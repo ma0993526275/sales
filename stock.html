@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المخزون - نظام إدارة المبيعات</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-chart-line"></i>
+          <span>نظام المبيعات</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">القائمة الرئيسية</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>لوحة التحكم</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="categories.html" class="nav-link">
+                <i class="fas fa-tags"></i>
+                <span>التصنيفات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="customers.html" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">المبيعات</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="invoices.html" class="nav-link">
+                <i class="fas fa-file-invoice"></i>
+                <span>الفواتير</span>
+                <span class="nav-badge">12</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="create-invoice.html" class="nav-link">
+                <i class="fas fa-plus-circle"></i>
+                <span>فاتورة جديدة</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="payments.html" class="nav-link">
+                <i class="fas fa-credit-card"></i>
+                <span>المدفوعات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">التقارير</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="stock.html" class="nav-link active">
+                <i class="fas fa-warehouse"></i>
+                <span>المخزون</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="reports.html" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">إدارة المخزون</h1>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="بحث...">
+            </div>
+
+            <button class="header-icon-btn" id="theme-toggle">
+              <i class="fas fa-moon"></i>
+            </button>
+
+            <button class="header-icon-btn">
+              <i class="fas fa-bell"></i>
+              <span class="badge">5</span>
+            </button>
+
+            <div class="user-menu">
+              <div class="user-avatar">أح</div>
+              <div class="user-info">
+                <div class="user-name">أحمد محمد</div>
+                <div class="user-role">مدير النظام</div>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-header-top">
+            <div>
+              <h2>إدارة المخزون</h2>
+              <div class="breadcrumb">
+                <a href="dashboard.html">الرئيسية</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>المخزون</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-4 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+              <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">342</div>
+              <div class="stat-label">إجمالي المنتجات</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">23</div>
+              <div class="stat-label">مخزون منخفض</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">5</div>
+              <div class="stat-label">نفذ من المخزون</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value">2,450,000 ج.م</div>
+              <div class="stat-label">قيمة المخزون</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="card mb-4" style="border-right: 4px solid var(--warning-color);">
+          <div class="card-body">
+            <div class="flex-between">
+              <div class="flex" style="align-items: center; gap: 1rem;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: var(--warning-color);"></i>
+                <div>
+                  <h3 style="margin: 0; margin-bottom: 0.25rem;">تنبيه مخزون منخفض</h3>
+                  <p style="margin: 0; color: var(--text-secondary);">هناك 23 منتج بحاجة إلى إعادة تعبئة</p>
+                </div>
+              </div>
+              <button class="btn btn-warning">
+                <i class="fas fa-eye"></i>
+                عرض المنتجات
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stock Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3 class="card-title">حالة المخزون</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الكمية الحالية</th>
+                  <th>الحد الأدنى</th>
+                  <th>الحالة</th>
+                  <th>القيمة</th>
+                  <th>آخر تحديث</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>لابتوب ديل XPS 15</strong></td>
+                  <td>15</td>
+                  <td>10</td>
+                  <td><span class="badge badge-success">متوفر</span></td>
+                  <td><strong>375,000 ج.م</strong></td>
+                  <td>2024-01-20</td>
+                </tr>
+                <tr>
+                  <td><strong>آيفون 15 برو</strong></td>
+                  <td>8</td>
+                  <td>10</td>
+                  <td><span class="badge badge-warning">مخزون منخفض</span></td>
+                  <td><strong>360,000 ج.م</strong></td>
+                  <td>2024-01-19</td>
+                </tr>
+                <tr>
+                  <td><strong>سماعات سوني WH-1000XM5</strong></td>
+                  <td>25</td>
+                  <td>15</td>
+                  <td><span class="badge badge-success">متوفر</span></td>
+                  <td><strong>212,500 ج.م</strong></td>
+                  <td>2024-01-18</td>
+                </tr>
+                <tr>
+                  <td><strong>ماوس لوجيتك MX Master</strong></td>
+                  <td>0</td>
+                  <td>20</td>
+                  <td><span class="badge badge-danger">نفذ من المخزون</span></td>
+                  <td><strong>0 ج.م</strong></td>
+                  <td>2024-01-15</td>
+                </tr>
+                <tr>
+                  <td><strong>كيبورد ميكانيكي</strong></td>
+                  <td>12</td>
+                  <td>10</td>
+                  <td><span class="badge badge-success">متوفر</span></td>
+                  <td><strong>84,000 ج.م</strong></td>
+                  <td>2024-01-17</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء فاتورة - نظام إدارة المبيعات</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-chart-line"></i>
+          <span>نظام المبيعات</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">القائمة الرئيسية</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>لوحة التحكم</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="categories.html" class="nav-link">
+                <i class="fas fa-tags"></i>
+                <span>التصنيفات</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="customers.html" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">المبيعات</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="invoices.html" class="nav-link">
+                <i class="fas fa-file-invoice"></i>
+                <span>الفواتير</span>
+                <span class="nav-badge">12</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="create-invoice.html" class="nav-link active">
+                <i class="fas fa-plus-circle"></i>
+                <span>فاتورة جديدة</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="payments.html" class="nav-link">
+                <i class="fas fa-credit-card"></i>
+                <span>المدفوعات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <h3 class="nav-section-title">التقارير</h3>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="stock.html" class="nav-link">
+                <i class="fas fa-warehouse"></i>
+                <span>المخزون</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="reports.html" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">إنشاء فاتورة جديدة</h1>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="بحث...">
+            </div>
+
+            <button class="header-icon-btn" id="theme-toggle">
+              <i class="fas fa-moon"></i>
+            </button>
+
+            <button class="header-icon-btn">
+              <i class="fas fa-bell"></i>
+              <span class="badge">5</span>
+            </button>
+
+            <div class="user-menu">
+              <div class="user-avatar">أح</div>
+              <div class="user-info">
+                <div class="user-name">أحمد محمد</div>
+                <div class="user-role">مدير النظام</div>
+              </div>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <div class="page-header-top">
+            <div>
+              <h2>إنشاء فاتورة جديدة</h2>
+              <div class="breadcrumb">
+                <a href="dashboard.html">الرئيسية</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="invoices.html">الفواتير</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>فاتورة جديدة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <!-- Invoice Form -->
+          <div style="grid-column: span 2;">
+            <div class="card mb-4">
+              <div class="card-header">
+                <h3 class="card-title">معلومات الفاتورة</h3>
+              </div>
+              <div class="card-body">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="form-group">
+                    <label class="form-label">اختر العميل</label>
+                    <select class="form-control" id="customerSelect">
+                      <option value="">اختر العميل</option>
+                      <option value="1">محمد أحمد</option>
+                      <option value="2">فاطمة علي</option>
+                      <option value="3">أحمد حسن</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">تاريخ الفاتورة</label>
+                    <input type="date" class="form-control" value="2024-01-20">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4">
+              <div class="card-header">
+                <h3 class="card-title">المنتجات</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">اختر المنتج</label>
+                  <select class="form-control" id="productSelect">
+                    <option value="">اختر المنتج</option>
+                    <option value="1" data-price="25000">لابتوب ديل XPS 15 - 25,000 ج.م</option>
+                    <option value="2" data-price="45000">آيفون 15 برو - 45,000 ج.م</option>
+                    <option value="3" data-price="8500">سماعات سوني - 8,500 ج.م</option>
+                  </select>
+                </div>
+                <div class="table-responsive">
+                  <table id="invoiceItemsTable">
+                    <thead>
+                      <tr>
+                        <th>المنتج</th>
+                        <th>السعر</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي</th>
+                        <th>إجراء</th>
+                      </tr>
+                    </thead>
+                    <tbody id="invoiceItems">
+                      <tr>
+                        <td colspan="5" class="text-center" style="padding: 2rem; color: var(--text-secondary);">
+                          لم يتم إضافة منتجات بعد
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invoice Summary -->
+          <div>
+            <div class="card" style="position: sticky; top: 1rem;">
+              <div class="card-header">
+                <h3 class="card-title">ملخص الفاتورة</h3>
+              </div>
+              <div class="card-body">
+                <div class="flex-between mb-3">
+                  <span>المجموع الفرعي:</span>
+                  <strong id="subtotal">0.00 ج.م</strong>
+                </div>
+                <div class="flex-between mb-3">
+                  <span>الضريبة (14%):</span>
+                  <strong id="tax">0.00 ج.م</strong>
+                </div>
+                <div class="flex-between mb-3">
+                  <span>الخصم:</span>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="number" class="form-control" id="discount" value="0"
+                      style="width: 80px; padding: 0.25rem 0.5rem;">
+                    <span>ج.م</span>
+                  </div>
+                </div>
+                <div style="padding-top: 1rem; border-top: 2px solid var(--border-color); margin-bottom: 1.5rem;">
+                  <div class="flex-between" style="font-size: 1.25rem; color: var(--primary-color);">
+                    <strong>الإجمالي:</strong>
+                    <strong id="total">0.00 ج.م</strong>
+                  </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;"
+                  onclick="salesApp.showNotification('تم حفظ الفاتورة بنجاح', 'success')">
+                  <i class="fas fa-save"></i>
+                  حفظ الفاتورة
+                </button>
+                <button class="btn btn-outline" style="width: 100%;">
+                  <i class="fas fa-print"></i>
+                  طباعة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Simple invoice calculation
+    let items = [];
+    const productSelect = document.getElementById('productSelect');
+    const invoiceItems = document.getElementById('invoiceItems');
+    const discountInput = document.getElementById('discount');
+
+    productSelect.addEventListener('change', function () {
+      if (this.value) {
+        const option = this.options[this.selectedIndex];
+        const price = parseFloat(option.dataset.price);
+        const name = option.text.split(' - ')[0];
+
+        items.push({ name, price, quantity: 1 });
+        this.value = '';
+        updateInvoice();
+      }
+    });
+
+    discountInput.addEventListener('input', updateInvoice);
+
+    function updateInvoice() {
+      if (items.length === 0) {
+        invoiceItems.innerHTML = '<tr><td colspan="5" class="text-center" style="padding: 2rem; color: var(--text-secondary);">لم يتم إضافة منتجات بعد</td></tr>';
+      } else {
+        invoiceItems.innerHTML = items.map((item, index) => `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.price.toLocaleString()} ج.م</td>
+            <td>
+              <input type="number" value="${item.quantity}" min="1" style="width: 60px; padding: 0.25rem;" class="form-control" onchange="updateQuantity(${index}, this.value)">
+            </td>
+            <td><strong>${(item.price * item.quantity).toLocaleString()} ج.م</strong></td>
+            <td>
+              <button class="btn btn-sm btn-danger" onclick="removeItem(${index})">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const tax = subtotal * 0.14;
+      const discount = parseFloat(discountInput.value) || 0;
+      const total = subtotal + tax - discount;
+
+      document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' ج.م';
+      document.getElementById('tax').textContent = tax.toLocaleString() + ' ج.م';
+      document.getElementById('total').textContent = total.toLocaleString() + ' ج.م';
+    }
+
+    function updateQuantity(index, quantity) {
+      items[index].quantity = parseInt(quantity);
+      updateInvoice();
+    }
+
+    function removeItem(index) {
+      items.splice(index, 1);
+      updateInvoice();
+    }
+  </script>
+</body>
+
+</html>
